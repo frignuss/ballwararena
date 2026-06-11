@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /dummy.txt
+
+Sitemap: https://ballwararena.pro/sitemap.xml

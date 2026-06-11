@@ -1,0 +1,3 @@
+google.com, pub-9944472811953151, DIRECT, f08c47fec0942fa0
+unity3d.com, 6064103, DIRECT, c995543c921789c0
+applovin.com, 281635, DIRECT, f08c47fec0942fa0

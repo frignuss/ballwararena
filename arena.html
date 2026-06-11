@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>BALL WAR | LIVE FEED</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" href="logo.png">
+
+
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --accent: #00f0ff;
+            --gold: #ffcc00;
+        }
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #000;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            /* Handle mobile heights better */
+            height: 100dvh;
+        }
+
+        /* Sci-fi Overlay - Disabled on mobile for performance */
+        @media (min-width: 769px) {
+            body::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0, rgba(255, 255, 255, 0.02) 1px, transparent 1px, transparent 40px);
+                pointer-events: none;
+                z-index: 1;
+            }
+        }
+
+        #canvas-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(#1a1a1a, #000);
+        }
+
+        canvas,
+        #game-container {
+            /* JS will control exact dimensions for perfect fit */
+            background: #000;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.8);
+            border: 2px solid #333;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        #game-container canvas {
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        /* Bottom Controls Bar */
+        .controls-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 20;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.95);
+            border-top: 1px solid #333;
+            /* backdrop-filter removed for mobile performance */
+        }
+
+        button {
+            background: rgba(20, 20, 20, 0.8);
+            color: #ccc;
+            border: 1px solid #444;
+            padding: 10px 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+        }
+
+        button:hover {
+            color: #fff;
+            border-color: var(--accent);
+            background: rgba(0, 240, 255, 0.1);
+        }
+
+        #btn-export {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        #btn-export:hover {
+            background: rgba(255, 204, 0, 0.1);
+        }
+
+        @media (max-width: 900px) {
+            canvas {
+                max-height: 80vh;
+                /* More space on mobile vertical */
+                width: 100%;
+                max-width: 100%;
+                /* Ensure fit within width */
+                object-fit: contain;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="canvas-wrapper">
+        <!-- Initial loading state for mobile -->
+        <div id="loading-indicator"
+            style="position:fixed; color: #444; font-family: 'Orbitron'; font-size: 14px; letter-spacing: 4px; z-index: 5;">
+            ESTABLISHING ARENA UPLINK<span id="loading-dots"></span>
+        </div>
+        <script>
+            // Simple dot animation
+            let dots = 0;
+            const dotEl = document.getElementById('loading-dots');
+            setInterval(() => {
+                dots = (dots + 1) % 4;
+                dotEl.innerText = '.'.repeat(dots);
+            }, 500);
+
+            // Safety fallback: if main.js doesn't remove the indicator in 5 seconds, do it anyway
+            setTimeout(() => {
+                const ind = document.getElementById('loading-indicator');
+                if (ind && ind.parentElement) {
+                    console.warn("Forcing loading indicator removal after 5s timeout.");
+                    ind.remove();
+                }
+            }, 5000);
+        </script>
+        <div id="game-container"></div>
+
+        <!-- Branding Watermark -->
+        <div
+            style="position:fixed; bottom:20px; right:20px; opacity:0.8; z-index:100; font-family:'Orbitron', sans-serif; font-size:10px; letter-spacing:2px; pointer-events:none; color:rgba(255,255,255,0.6); text-shadow: 0 0 10px rgba(0,0,0,0.8); text-align:right;">
+            MADE WITH<br>
+            <span style="font-size:14px; font-weight:900; color:#fff;">BALL WAR ARENA</span>
+        </div>
+    </div>
+
+    <!-- PixiJS for GPU-accelerated rendering -->
+    <script src="pixi.min.js"></script>
+    <script src="goalsound_data.js"></script>
+    <script src="main.js?v=8.31.0"></script>
+</body>
+
+</html>
